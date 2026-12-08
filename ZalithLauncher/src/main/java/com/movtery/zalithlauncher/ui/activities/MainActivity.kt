@@ -151,6 +151,9 @@ class MainActivity : BaseAppCompatActivity() {
      */
     private val launchGameViewModel: LaunchGameViewModel by viewModels()
 
+    /** Emerald: aktualizacje z GitHub Releases */
+    private val emeraldUpdaterViewModel: com.movtery.zalithlauncher.emerald.EmeraldUpdaterViewModel by viewModels()
+
     /**
      * 错误信息ViewModel
      */
@@ -232,6 +235,9 @@ class MainActivity : BaseAppCompatActivity() {
         if (!isImporting && !com.movtery.zalithlauncher.emerald.EmeraldDefaultPack.isInstalled(this)) {
             installEmeraldDefaultPack()
         }
+
+        //Emerald: sprawdź i pobierz aktualizację launchera
+        emeraldUpdaterViewModel.checkOnAppStart(this)
 
         //检查更新
         if (!isImporting && launcherUpgradeViewModel.operation == LauncherUpgradeOperation.None) {
@@ -507,6 +513,9 @@ class MainActivity : BaseAppCompatActivity() {
                         }
                     }
                 )
+
+                //Emerald: okna aktualizacji
+                com.movtery.zalithlauncher.emerald.EmeraldUpdateDialogs(emeraldUpdaterViewModel, this@MainActivity)
 
                 //检查更新操作流程
                 LauncherUpgradeOperation(

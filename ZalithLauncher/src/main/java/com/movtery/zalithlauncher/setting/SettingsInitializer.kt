@@ -42,6 +42,7 @@ fun loadAllSettings(context: Context, reloadAll: Boolean = false) {
     }
 
     applyEmeraldDefaults(context)
+    com.movtery.zalithlauncher.emerald.EmeraldMigrations.applyRendererDefault(context)
 
     if (GameSettings.ramAllocation.getValue() == null) {
         val ram = findBestRAMAllocation(context)

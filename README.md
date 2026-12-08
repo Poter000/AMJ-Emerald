@@ -16,13 +16,19 @@ Instalacja:
 
 Pierwsze uruchomienie pobiera grę i mody, około 520 MB, więc lepiej zrobić to na Wi-Fi. Później gra startuje bez pobierania.
 
-Wymagania: Android 8.0 lub nowszy, OpenGL ES 3.0, najlepiej 4 GB RAM lub więcej. Jeśli telefon nie ma OpenGL ES 3.0, launcher powie o tym przed startem zamiast pokazywać czarny ekran.
+Wymagania: Android 8.0 lub nowszy, OpenGL ES 3.0 (zalecane 3.2), najlepiej 4 GB RAM lub więcej. Na telefonach z OpenGL ES 3.2 launcher domyślnie używa renderera MobileGlues, na starszych Krypton Wrapper. Renderer można zmienić w ustawieniach. Jeśli telefon nie ma OpenGL ES 3.0, launcher powie o tym przed startem zamiast pokazywać czarny ekran.
+
+## Aktualizacje
+
+Od wersji 0.2.0 launcher sam sprawdza przy starcie, czy w Releases jest nowsza wersja. Na Wi-Fi pobiera ją od razu w tle, a na danych komórkowych najpierw pyta. Gdy plik jest gotowy, pokazuje okno z przyciskiem „Zainstaluj”. Android za pierwszym razem poprosi o zgodę na instalowanie aplikacji z Emerald. Bez roota Android nie pozwala aplikacji zainstalować się bez potwierdzenia, więc to jedno stuknięcie zostaje. Gra, światy i ustawienia zostają.
+
+Wersję 0.1.0 trzeba raz zaktualizować ręcznie: pobierz nowy APK i zainstaluj go na starą wersję.
 
 ## Co instaluje
 
 Minecraft 1.21.11, Fabric Loader 0.20.1 i mody:
 
-- wydajność: Sodium, Lithium, FerriteCore, ImmediatelyFast, EntityCulling, MoreCulling, Dynamic FPS
+- wydajność: Sodium, Lithium, FerriteCore, EntityCulling, MoreCulling, Dynamic FPS
 - mapa: Xaero's Minimap, Xaero's World Map
 - wygoda: JEI, Zoomify, Mouse Tweaks, Shulker Box Tooltip, Mod Menu
 - wygląd: Capes, WaveyCapes, Punchy, Custom Glow Enchantment Outline, Song Island

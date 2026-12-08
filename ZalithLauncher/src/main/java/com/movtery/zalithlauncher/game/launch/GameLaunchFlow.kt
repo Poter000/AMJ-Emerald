@@ -217,6 +217,8 @@ class GameLaunchFlow(scope: CoroutineScope) {
                 title = androidText(R.string.launch_check_environment),
                 dispatcher = Dispatchers.IO
             ) { task ->
+                //Emerald: usuń mody wycięte z paczki, zanim launcher je przeanalizuje
+                com.movtery.zalithlauncher.emerald.EmeraldMigrations.cleanRemovedMods(version)
                 val patchedManifest = checkMods(version)
                 checkRendererSupport(
                     context = context,
