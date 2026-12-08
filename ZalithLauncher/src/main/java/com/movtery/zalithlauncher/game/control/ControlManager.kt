@@ -252,4 +252,4 @@ object ControlManager {
 }
 
 /** Emerald: podbić, gdy zmieni się assets/default_layout.json, żeby trafił do istniejących instalacji */
-private const val EMERALD_LAYOUT_VERSION = 1
+private const val EMERALD_LAYOUT_VERSION = 2

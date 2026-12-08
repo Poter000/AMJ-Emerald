@@ -18,7 +18,7 @@
   "layers": [
     {
       "name": "emerald_ui",
-      "uuid": "b7e04f3047b5",
+      "uuid": "0e56428b4b69",
       "hide": false,
       "visibilityType": "always",
       "normalButtons": [
@@ -27,7 +27,7 @@
             "default": "UI",
             "matchQueue": []
           },
-          "uuid": "bfead28424ab492f9b",
+          "uuid": "d548cf482817461a9e",
           "position": {
             "x": 10000,
             "y": 0
@@ -41,22 +41,22 @@
             "widthReference": "screen_height",
             "heightReference": "screen_height"
           },
-          "buttonStyle": "25f2e3aaa4d6",
+          "buttonStyle": "aa9438daab8f",
           "textAlignment": "Center",
           "textBold": false,
           "visibilityType": "always",
           "clickEvents": [
             {
               "type": "switch_layer",
-              "key": "e3a23c1c57a4"
+              "key": "9c2a658832c2"
             },
             {
               "type": "switch_layer",
-              "key": "b2147b36cb74"
+              "key": "ed74b08c55c9"
             },
             {
               "type": "switch_layer",
-              "key": "80884ad686ac"
+              "key": "753c4746e719"
             }
           ],
           "isSwipple": false,
@@ -67,7 +67,7 @@
     },
     {
       "name": "emerald_gora",
-      "uuid": "e3a23c1c57a4",
+      "uuid": "9c2a658832c2",
       "hide": false,
       "visibilityType": "always",
       "normalButtons": [
@@ -76,7 +76,7 @@
             "default": "Widok",
             "matchQueue": []
           },
-          "uuid": "7a3cd85f13e649d397",
+          "uuid": "35bc2abe2e354ff792",
           "position": {
             "x": 6150,
             "y": 0
@@ -90,7 +90,7 @@
             "widthReference": "screen_height",
             "heightReference": "screen_height"
           },
-          "buttonStyle": "25f2e3aaa4d6",
+          "buttonStyle": "aa9438daab8f",
           "textAlignment": "Center",
           "textBold": false,
           "visibilityType": "always",
@@ -109,7 +109,7 @@
             "default": "Czat",
             "matchQueue": []
           },
-          "uuid": "7fedaf175d2b40f8a3",
+          "uuid": "773f7550c2ba490091",
           "position": {
             "x": 7100,
             "y": 0
@@ -123,7 +123,7 @@
             "widthReference": "screen_height",
             "heightReference": "screen_height"
           },
-          "buttonStyle": "25f2e3aaa4d6",
+          "buttonStyle": "aa9438daab8f",
           "textAlignment": "Center",
           "textBold": false,
           "visibilityType": "always",
@@ -142,7 +142,7 @@
             "default": "Klaw.",
             "matchQueue": []
           },
-          "uuid": "f8d1c3c71d594778b1",
+          "uuid": "54f3421fc7cd4cdc9a",
           "position": {
             "x": 8050,
             "y": 0
@@ -156,7 +156,7 @@
             "widthReference": "screen_height",
             "heightReference": "screen_height"
           },
-          "buttonStyle": "25f2e3aaa4d6",
+          "buttonStyle": "aa9438daab8f",
           "textAlignment": "Center",
           "textBold": false,
           "visibilityType": "always",
@@ -175,7 +175,7 @@
             "default": "Pauza",
             "matchQueue": []
           },
-          "uuid": "260c0d41dceb432d8a",
+          "uuid": "9499801e756d49babb",
           "position": {
             "x": 9000,
             "y": 0
@@ -189,7 +189,7 @@
             "widthReference": "screen_height",
             "heightReference": "screen_height"
           },
-          "buttonStyle": "25f2e3aaa4d6",
+          "buttonStyle": "aa9438daab8f",
           "textAlignment": "Center",
           "textBold": false,
           "visibilityType": "always",
@@ -207,7 +207,7 @@
     },
     {
       "name": "emerald_gra",
-      "uuid": "b2147b36cb74",
+      "uuid": "ed74b08c55c9",
       "hide": false,
       "visibilityType": "in_game",
       "normalButtons": [
@@ -216,7 +216,7 @@
             "default": "Skok",
             "matchQueue": []
           },
-          "uuid": "14509ed2a7fa4f749b",
+          "uuid": "a8c03259f3a54f9295",
           "position": {
             "x": 9750,
             "y": 8900
@@ -230,7 +230,7 @@
             "widthReference": "screen_height",
             "heightReference": "screen_height"
           },
-          "buttonStyle": "310f7d8b766c",
+          "buttonStyle": "c59535586c50",
           "textAlignment": "Center",
           "textBold": true,
           "visibilityType": "always",
@@ -249,7 +249,7 @@
             "default": "Kucnij",
             "matchQueue": []
           },
-          "uuid": "ecc25e247d884b2688",
+          "uuid": "88e332bb89994102ad",
           "position": {
             "x": 8500,
             "y": 9900
@@ -263,7 +263,7 @@
             "widthReference": "screen_height",
             "heightReference": "screen_height"
           },
-          "buttonStyle": "75a45c65f614",
+          "buttonStyle": "f88050939d98",
           "textAlignment": "Center",
           "textBold": false,
           "visibilityType": "always",
@@ -282,7 +282,7 @@
             "default": "Atak",
             "matchQueue": []
           },
-          "uuid": "c07241da833548d5a9",
+          "uuid": "57528cc9426544f782",
           "position": {
             "x": 9750,
             "y": 5300
@@ -296,7 +296,7 @@
             "widthReference": "screen_height",
             "heightReference": "screen_height"
           },
-          "buttonStyle": "75a45c65f614",
+          "buttonStyle": "f88050939d98",
           "textAlignment": "Center",
           "textBold": false,
           "visibilityType": "always",
@@ -315,7 +315,7 @@
             "default": "Użyj",
             "matchQueue": []
           },
-          "uuid": "b9266802f83b4ddf9c",
+          "uuid": "533726f3f0a14440a4",
           "position": {
             "x": 8600,
             "y": 6900
@@ -329,7 +329,7 @@
             "widthReference": "screen_height",
             "heightReference": "screen_height"
           },
-          "buttonStyle": "75a45c65f614",
+          "buttonStyle": "f88050939d98",
           "textAlignment": "Center",
           "textBold": false,
           "visibilityType": "always",
@@ -348,7 +348,7 @@
             "default": "Ekw.",
             "matchQueue": []
           },
-          "uuid": "7dcda46951174f3694",
+          "uuid": "ac6551acebbb4bf092",
           "position": {
             "x": 7150,
             "y": 10000
@@ -362,7 +362,7 @@
             "widthReference": "screen_height",
             "heightReference": "screen_height"
           },
-          "buttonStyle": "25f2e3aaa4d6",
+          "buttonStyle": "aa9438daab8f",
           "textAlignment": "Center",
           "textBold": false,
           "visibilityType": "always",
@@ -381,10 +381,10 @@
             "default": "Wyrzuć",
             "matchQueue": []
           },
-          "uuid": "708c5051484b4f4383",
+          "uuid": "41781ec39f6a4333a9",
           "position": {
-            "x": 2750,
-            "y": 10000
+            "x": 7290,
+            "y": 8750
           },
           "buttonSize": {
             "type": "percentage",
@@ -395,7 +395,7 @@
             "widthReference": "screen_height",
             "heightReference": "screen_height"
           },
-          "buttonStyle": "25f2e3aaa4d6",
+          "buttonStyle": "aa9438daab8f",
           "textAlignment": "Center",
           "textBold": false,
           "visibilityType": "always",
@@ -413,13 +413,13 @@
     },
     {
       "name": "emerald_ruch",
-      "uuid": "80884ad686ac",
+      "uuid": "753c4746e719",
       "hide": false,
       "visibilityType": "in_game",
       "normalButtons": [],
       "joystickButtons": [
         {
-          "uuid": "60e8b3d7eeca484284",
+          "uuid": "eeafc7fb856d44d59d",
           "position": {
             "x": 900,
             "y": 8300
@@ -438,7 +438,7 @@
   "styles": [
     {
       "name": "emerald_pill",
-      "uuid": "25f2e3aaa4d6",
+      "uuid": "aa9438daab8f",
       "animateSwap": false,
       "commonStyle": false,
       "lightStyle": {
@@ -492,7 +492,7 @@
     },
     {
       "name": "emerald_round",
-      "uuid": "75a45c65f614",
+      "uuid": "f88050939d98",
       "animateSwap": false,
       "commonStyle": false,
       "lightStyle": {
@@ -546,7 +546,7 @@
     },
     {
       "name": "emerald_round_accent",
-      "uuid": "310f7d8b766c",
+      "uuid": "c59535586c50",
       "animateSwap": false,
       "commonStyle": false,
       "lightStyle": {

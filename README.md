@@ -32,6 +32,9 @@ Minecraft 1.21.11, Fabric Loader 0.20.1 i mody:
 - mapa: Xaero's Minimap, Xaero's World Map
 - wygoda: JEI, Zoomify, Mouse Tweaks, Shulker Box Tooltip, Mod Menu
 - wygląd: Capes, WaveyCapes, Punchy, Custom Glow Enchantment Outline, Song Island
+- PvP i HUD: uku's Armor HUD, Totem Tweaks, Shield Statuses, Crosshair Addons
+
+Shield Statuses i Crosshair Addons wymagają WalksyLib, która na rendererach Krypton Wrapper i GL4ES wywraca grę. Na tych rendererach launcher sam wyłącza te trzy mody, a po zmianie renderera włącza je z powrotem.
 
 Entity Model Features, Entity Texture Features i 3D Skin Layers są w paczce, ale wyłączone, bo na słabszych telefonach mocno obniżają FPS. Można je włączyć w menedżerze modów w launcherze.
 
@@ -50,7 +53,7 @@ Ustawienia gry są przestawione pod telefon: zasięg renderowania 6 chunków, be
 | Widok | zmiana kamery (F5) |
 | Czat | otwiera czat |
 | Klaw. | pokazuje klawiaturę telefonu |
-| Pauza | menu gry |
+| Pauza | menu gry; w otwartym ekwipunku lub innym oknie zamyka je |
 | UI | chowa i pokazuje wszystkie przyciski |
 
 W menu gry stuknięcie klika dokładnie w miejscu palca. Przesuwanie palcem po pustej części ekranu obraca kamerę.

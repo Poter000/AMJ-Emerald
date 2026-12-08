@@ -219,6 +219,10 @@ class GameLaunchFlow(scope: CoroutineScope) {
             ) { task ->
                 //Emerald: usuń mody wycięte z paczki, zanim launcher je przeanalizuje
                 com.movtery.zalithlauncher.emerald.EmeraldMigrations.cleanRemovedMods(version)
+                //Emerald: dopobierz mody dodane do paczki po pierwszej instalacji
+                com.movtery.zalithlauncher.emerald.EmeraldMigrations.syncPackMods(context, version)
+                com.movtery.zalithlauncher.emerald.EmeraldMigrations.fixPerspectiveKey(context, version)
+                com.movtery.zalithlauncher.emerald.EmeraldMigrations.toggleRendererSensitiveMods(context, version)
                 val patchedManifest = checkMods(version)
                 checkRendererSupport(
                     context = context,

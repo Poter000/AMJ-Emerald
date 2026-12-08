@@ -30,7 +30,7 @@ import java.io.File
  */
 object EmeraldDefaultPack {
     const val VERSION_NAME = "Emerald 1.21.11"
-    private const val ASSET = "emerald/emerald-1.21.11.mrpack"
+    const val ASSET = "emerald/emerald-1.21.11.mrpack"
     private const val PREFS = "emerald"
     /** podbić, gdy zmieni się zawartość paczki i ma się zainstalować ponownie */
     private const val KEY_INSTALLED = "default_pack_installed_v1"

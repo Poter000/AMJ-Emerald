@@ -108,7 +108,8 @@ game = layer("emerald_gra", "in_game", [
     button("Użyj", 8600, 6900, 1500, 1500, [mouse("GLFW_MOUSE_BUTTON_RIGHT")], st=STYLE_ROUND, swipe=True),
     # przy pasku szybkiego wyboru
     button("Ekw.", 7150, 10000, 1300, 1100, [key("GLFW_KEY_E")]),
-    button("Wyrzuć", 2750, 10000, 1700, 1100, [key("GLFW_KEY_Q")]),
+    # nad Ekw., bo lewą stronę paska zajmuje HUD zbroi (uku's Armor HUD)
+    button("Wyrzuć", 7290, 8750, 1700, 1100, [key("GLFW_KEY_Q")]),
 ], joysticks=[{
     "uuid": uid(18),
     "position": {"x": 900, "y": 8300},

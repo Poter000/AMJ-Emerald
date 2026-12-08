@@ -21,7 +21,7 @@ import zipfile
 MC = "1.21.11"
 FABRIC_LOADER = "0.20.1"
 PACK_NAME = "Emerald 1.21.11"
-PACK_VERSION = "0.2.0"
+PACK_VERSION = "0.3.0"
 UA = "emerald-launcher-pack-builder"
 
 # mody z profilu, których nie bierzemy na telefon
@@ -29,7 +29,9 @@ UA = "emerald-launcher-pack-builder"
 EXCLUDE_PREFIXES = ("iris-", "replaymod-", "voicechat-", "ImmediatelyFast-")
 # dodatkowe mody wydajnościowe (slug Modrinth)
 # bez immediatelyfast: grupuje rysowanie HUD i na części mobilnych sterowników HUD/ekwipunek znikał
-EXTRA_MODS = ["lithium", "ferrite-core", "entityculling", "moreculling", "cloth-config"]
+EXTRA_MODS = ["lithium", "ferrite-core", "entityculling", "moreculling", "cloth-config",
+              # PvP/HUD (0.3.0); ukulib i walksylib to ich wymagane biblioteki
+              "ukus-armor-hud", "ukulib", "cpvp", "shield-statuses", "crosshair-addons-public", "walksylib"]
 # configi niepotrzebne lub szkodliwe na telefonie
 EXCLUDE_CONFIG = {"iris.properties", "iris-excluded.json", "replaymod.json",
                   "replaymod-rendersettings.json", "Veinminer", "sodium-fingerprint.json", "voicechat"}
@@ -56,6 +58,8 @@ MOBILE_OPTIONS = {
     "entityDistanceScaling": "0.75",
     "prioritizeChunkUpdates": "0",
     "graphicsPreset": "\"custom\"",
+    # przycisk „Widok” wysyła F5; na PC widok był pod klawiszem `
+    "key_key.togglePerspective": "key.keyboard.f5",
     "guiScale": "3",
 }
 
