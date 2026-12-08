@@ -32,6 +32,8 @@ import com.movtery.zalithlauncher.BuildConfig
 import com.movtery.zalithlauncher.ui.components.SimpleAlertDialog
 import com.movtery.zalithlauncher.utils.logging.Logger
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.ensureActive
@@ -43,6 +45,7 @@ import java.net.HttpURLConnection
 import java.net.URL
 
 private const val TAG = "EmeraldUpdater"
+private const val DOWNLOAD_ATTEMPTS = 4
 private const val LATEST_RELEASE_API = "https://api.github.com/repos/Poter000/AMJ-Emerald/releases/latest"
 
 data class EmeraldRelease(
@@ -59,7 +62,7 @@ sealed interface EmeraldUpdateState {
     data class Available(val release: EmeraldRelease) : EmeraldUpdateState
     data class Downloading(val release: EmeraldRelease, val progress: Float?, val visible: Boolean) : EmeraldUpdateState
     data class Ready(val release: EmeraldRelease, val apk: File) : EmeraldUpdateState
-    data class Failed(val message: String) : EmeraldUpdateState
+    data class Failed(val release: EmeraldRelease, val message: String) : EmeraldUpdateState
 }
 
 /**
@@ -133,47 +136,89 @@ class EmeraldUpdaterViewModel : ViewModel() {
         val target = apkFile(context, release)
         val part = File(target.path + ".part")
         state = EmeraldUpdateState.Downloading(release, null, visible)
-        try {
-            withContext(Dispatchers.IO) {
-                target.parentFile?.listFiles()?.forEach { if (it != part) it.delete() }
-                val conn = (URL(release.apkUrl).openConnection() as HttpURLConnection).apply {
-                    connectTimeout = 15_000
-                    readTimeout = 30_000
-                    instanceFollowRedirects = true
+        var lastError: Exception? = null
+        //kilka prób; każda wznawia od miejsca przerwania (Range), więc zerwane połączenie nie zaczyna od zera
+        for (attempt in 1..DOWNLOAD_ATTEMPTS) {
+            try {
+                withContext(Dispatchers.IO) {
+                    //stare paczki innych wersji; częściowy plik tej wersji zostaje do wznowienia
+                    target.parentFile?.mkdirs()
+                    target.parentFile?.listFiles()?.forEach { if (it != part) it.delete() }
+                    downloadOnce(release, part)
+                    if (release.apkSize > 0 && part.length() != release.apkSize) {
+                        error("niepełny plik (${part.length()} z ${release.apkSize} B)")
+                    }
+                    if (!part.renameTo(target)) error("nie można zapisać pliku aktualizacji")
                 }
-                conn.inputStream.use { input ->
-                    part.outputStream().use { output ->
-                        val buf = ByteArray(64 * 1024)
-                        var done = 0L
-                        var lastShown = -1
-                        while (true) {
-                            ensureActive()
-                            val n = input.read(buf)
-                            if (n < 0) break
-                            output.write(buf, 0, n)
-                            done += n
-                            val pct = if (release.apkSize > 0) (done * 100 / release.apkSize).toInt() else -1
-                            if (pct != lastShown) {
-                                lastShown = pct
-                                val cur = state
-                                val show = cur is EmeraldUpdateState.Downloading && cur.visible
-                                state = EmeraldUpdateState.Downloading(release, if (pct >= 0) pct / 100f else null, show)
-                            }
+                state = EmeraldUpdateState.Ready(release, target)
+                return
+            } catch (e: Exception) {
+                if (e is CancellationException) throw e
+                lastError = e
+                Logger.warning(TAG, "Update download attempt $attempt failed", e)
+                if (attempt < DOWNLOAD_ATTEMPTS) delay(attempt * 5_000L)
+            }
+        }
+        val cur = state
+        val shown = cur is EmeraldUpdateState.Downloading && cur.visible
+        state = if (shown) {
+            EmeraldUpdateState.Failed(release, friendlyError(lastError))
+        } else {
+            //pobieranie w tle: bez okna błędu, kolejna próba (od miejsca przerwania) przy następnym starcie
+            EmeraldUpdateState.Idle
+        }
+    }
+
+    private fun CoroutineScope.downloadOnce(release: EmeraldRelease, part: File) {
+        val have = if (part.exists()) part.length() else 0L
+        if (release.apkSize > 0 && have == release.apkSize) return
+        if (release.apkSize in 1 until have) part.delete()
+        val from = if (part.exists()) part.length() else 0L
+        val conn = (URL(release.apkUrl).openConnection() as HttpURLConnection).apply {
+            connectTimeout = 20_000
+            readTimeout = 60_000
+            instanceFollowRedirects = true
+            if (from > 0) setRequestProperty("Range", "bytes=$from-")
+        }
+        try {
+            val code = conn.responseCode
+            val append = when (code) {
+                HttpURLConnection.HTTP_PARTIAL -> true
+                HttpURLConnection.HTTP_OK -> false
+                else -> error("HTTP $code")
+            }
+            conn.inputStream.use { input ->
+                java.io.FileOutputStream(part, append).use { output ->
+                    val buf = ByteArray(64 * 1024)
+                    var done = if (append) from else 0L
+                    var lastShown = -1
+                    while (true) {
+                        ensureActive()
+                        val n = input.read(buf)
+                        if (n < 0) break
+                        output.write(buf, 0, n)
+                        done += n
+                        val pct = if (release.apkSize > 0) (done * 100 / release.apkSize).toInt() else -1
+                        if (pct != lastShown) {
+                            lastShown = pct
+                            val cur = state
+                            val show = cur is EmeraldUpdateState.Downloading && cur.visible
+                            state = EmeraldUpdateState.Downloading(release, if (pct >= 0) pct / 100f else null, show)
                         }
                     }
                 }
-                if (release.apkSize > 0 && part.length() != release.apkSize) {
-                    error("niepełny plik (${part.length()} z ${release.apkSize} B)")
-                }
-                part.renameTo(target)
             }
-            state = EmeraldUpdateState.Ready(release, target)
-        } catch (e: Exception) {
-            if (e is CancellationException) throw e
-            Logger.warning(TAG, "Update download failed", e)
-            part.delete()
-            state = EmeraldUpdateState.Failed(e.message ?: e.javaClass.simpleName)
+        } finally {
+            conn.disconnect()
         }
+    }
+
+    private fun friendlyError(e: Exception?): String = when (e) {
+        is java.net.UnknownHostException -> "Brak połączenia z internetem."
+        is java.net.SocketTimeoutException, is java.net.SocketException, is java.io.EOFException ->
+            "Połączenie zostało przerwane. Pobrana część zostaje, kolejna próba dokończy pobieranie."
+        null -> "Nieznany błąd."
+        else -> e.message ?: e.javaClass.simpleName
     }
 
     private suspend fun fetchLatest(): EmeraldRelease? = withContext(Dispatchers.IO) {
@@ -269,6 +314,9 @@ fun EmeraldUpdateDialogs(viewModel: EmeraldUpdaterViewModel, context: Context) {
         is EmeraldUpdateState.Failed -> SimpleAlertDialog(
             title = "Nie udało się pobrać aktualizacji",
             text = s.message,
+            confirmText = "Spróbuj ponownie",
+            dismissText = "Później",
+            onConfirm = { viewModel.startDownload(context, s.release) },
             onDismiss = { viewModel.dismiss() }
         )
     }
