@@ -14,7 +14,7 @@ Instalacja:
 2. Otwórz go. Android zapyta o zgodę na instalowanie aplikacji z tego źródła (przeglądarki albo menedżera plików). Zezwól.
 3. Uruchom Emerald, dodaj konto offline (sam nick) i naciśnij przycisk gry.
 
-Pierwsze uruchomienie pobiera grę i mody, więc potrzebny jest internet i około 1–2 minut. Później gra startuje bez pobierania.
+Pierwsze uruchomienie pobiera grę i mody, około 520 MB, więc lepiej zrobić to na Wi-Fi. Później gra startuje bez pobierania.
 
 Wymagania: Android 8.0 lub nowszy, OpenGL ES 3.0, najlepiej 4 GB RAM lub więcej. Jeśli telefon nie ma OpenGL ES 3.0, launcher powie o tym przed startem zamiast pokazywać czarny ekran.
 
