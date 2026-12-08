@@ -925,6 +925,16 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
         }
     }
 
+    override fun dispatchTouchEvent(ev: android.view.MotionEvent): Boolean {
+        PhysicalMouseChecker.onMouseEvent(ev)
+        return super.dispatchTouchEvent(ev)
+    }
+
+    override fun dispatchGenericMotionEvent(ev: android.view.MotionEvent): Boolean {
+        PhysicalMouseChecker.onMouseEvent(ev)
+        return super.dispatchGenericMotionEvent(ev)
+    }
+
     @SuppressLint("RestrictedApi")
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         val layout = vmViewModel.currentLayout ?: return super.dispatchKeyEvent(event)

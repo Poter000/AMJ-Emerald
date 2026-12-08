@@ -341,20 +341,7 @@ private fun <E: TitledNavKey> TopBar(
                 val maxLines = 1
 
                 if (parent == null) {
-                    if (festivals.isEmpty()) {
-                        Text(
-                            text = BuildKeys.LAUNCHER_IDENTIFIER,
-                            style = style,
-                            softWrap = softWarp,
-                            maxLines = maxLines
-                        )
-                    } else {
-                        FestivalTitleText(
-                            festivals = festivals,
-                            style = style,
-                            maxLines = maxLines
-                        )
-                    }
+                    com.movtery.zalithlauncher.ui.theme.components.EmeraldBrand()
                 } else {
                     val titleText = if (child != null) {
                         androidText(parent, androidText(" - "), child)

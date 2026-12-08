@@ -23,6 +23,9 @@ import android.content.Context
 import android.hardware.input.InputManager
 import android.view.InputDevice
 import com.movtery.zalithlauncher.utils.logging.Logger
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 
 private const val TAG = "PhysicalMouseChecker"
 
@@ -30,8 +33,25 @@ object PhysicalMouseChecker {
     /**
      * 当前是否有实体鼠标连接
      */
-    var physicalMouseConnected = false
-        private set
+    private val _connected = MutableStateFlow(false)
+
+    /** Emerald: obserwowalny stan myszy, żeby UI gry reagował na podłączenie przez OTG w trakcie gry */
+    val connectedFlow: StateFlow<Boolean> = _connected.asStateFlow()
+
+    var physicalMouseConnected: Boolean
+        get() = _connected.value
+        private set(value) { _connected.value = value }
+
+    /**
+     * Emerald: zdarzenie od myszy (ruch/klik/scroll) potwierdza, że mysz jest podłączona,
+     * nawet gdy system nie zgłosił urządzenia z SOURCE_MOUSE (nietypowe przejściówki OTG).
+     */
+    fun onMouseEvent(event: android.view.MotionEvent) {
+        if (!physicalMouseConnected && event.isFromSource(InputDevice.SOURCE_MOUSE)) {
+            Logger.info(TAG, "Physical mouse detected from input event")
+            physicalMouseConnected = true
+        }
+    }
 
     fun initChecker(activity: Activity) {
         //粗检测，因为启动软件前可能已经连接实体鼠标了

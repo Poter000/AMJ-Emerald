@@ -54,7 +54,8 @@ object GameSettings : SettingsRegistry() {
     /**
      * 自定义Jvm启动参数
      */
-    val jvmArgs = stringSetting("jvmArgs", "")
+    // Emerald: G1 z krótkimi pauzami (mniej przycięć na telefonie)
+    val jvmArgs = stringSetting("jvmArgs", "-XX:+UseG1GC -XX:MaxGCPauseMillis=40 -XX:+ParallelRefProcEnabled -XX:+DisableExplicitGC")
 
     /**
      * 已禁用的原生库插件列表

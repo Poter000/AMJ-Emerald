@@ -177,6 +177,9 @@ class LauncherUpgradeViewModel: ViewModel() {
      * 从远端获取最新的启动器信息
      */
     private suspend fun fetchRemoteData(): RemoteData? {
+        // Emerald: aktualizacje Zalith Launcher 2 nie dotyczą tej modyfikacji (własny kanał w przyszłości)
+        @Suppress("ConstantConditionIf")
+        if (true) return null
         return withContext(Dispatchers.IO) {
             runCatching {
                 fetchJsonFromSources(

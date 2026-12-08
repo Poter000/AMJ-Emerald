@@ -106,15 +106,30 @@ fun AboutInfoScreen(
                         val launcherName = remember { launcherName() }
 
                         ButtonIconItem(
-                            icon = painterResource(R.drawable.img_launcher),
+                            icon = painterResource(R.drawable.ic_emerald_gem),
                             title = BuildKeys.LAUNCHER_NAME,
                             text = stringResource(R.string.about_launcher_version, BuildConfig.VERSION_NAME),
                             button = {
                                 Button(
-                                    onClick = checkUpdate
+                                    onClick = { openLink("https://poterowski.ovh") }
                                 ) {
-                                    Text(text = stringResource(R.string.upgrade_title))
+                                    Text(text = "PoterCloud")
                                 }
+                            }
+                        )
+
+                        ButtonIconItem(
+                            icon = painterResource(R.drawable.ic_emerald_gem),
+                            title = stringResource(R.string.emerald_powered_by),
+                            text = stringResource(R.string.emerald_powered_by_text),
+                            button = {}
+                        )
+
+                        ButtonIconItem(
+                            icon = painterResource(R.drawable.img_launcher),
+                            title = stringResource(R.string.emerald_unofficial_title),
+                            text = stringResource(R.string.emerald_unofficial_text),
+                            button = {
                                 Button(
                                     onClick = { openLink(URL_PROJECT) }
                                 ) {

@@ -77,6 +77,9 @@ private class LaunchCheckFailed(
 /** 用户在渲染器不兼容确认框选择取消时抛出 */
 private class LaunchRendererDeclined : RuntimeException("Launch declined at renderer compatibility check")
 
+/** Emerald: urządzenie bez OpenGL ES 3 nie utworzy okna gry (czarny ekran + crash "No window pointer") */
+private class LaunchGlesUnsupported(message: String) : RuntimeException(message)
+
 
 /**
  * 游戏启动器
@@ -216,6 +219,7 @@ class GameLaunchFlow(scope: CoroutineScope) {
             ) { task ->
                 val patchedManifest = checkMods(version)
                 checkRendererSupport(
+                    context = context,
                     version = version,
                     ensureVulkanSupported = ensureVulkanSupported,
                     onRendererUnsupported = onRendererUnsupported
@@ -346,6 +350,7 @@ class GameLaunchFlow(scope: CoroutineScope) {
      * 渲染器兼容性检查
      */
     private suspend fun checkRendererSupport(
+        context: Context,
         version: Version,
         ensureVulkanSupported: suspend (Version) -> Boolean,
         onRendererUnsupported: suspend (RendererInterface, Version) -> Boolean
@@ -355,6 +360,16 @@ class GameLaunchFlow(scope: CoroutineScope) {
 
         // 设备完全支持 Vulkan 时，游戏走 Vulkan 后端渲染，跳过渲染器的版本支持检查
         if (version.hasVulkanBackend() && ensureVulkanSupported(version)) return
+
+        // Emerald: renderery GLES (Krypton Wrapper, MobileGlues, GL4ES) potrzebują OpenGL ES 3
+        // dla Minecrafta 1.17+; bez tego okno gry się nie tworzy. Renderery Mesa (Zink) idą przez Vulkan.
+        if (!renderer.mesaBased && !mcVer.isLowerVer("1.17")) {
+            val am = context.getSystemService(Context.ACTIVITY_SERVICE) as android.app.ActivityManager
+            val glesMajor = am.deviceConfigurationInfo.reqGlEsVersion shr 16
+            if (glesMajor < 3) {
+                throw LaunchGlesUnsupported(context.getString(R.string.emerald_gles_unsupported, mcVer, glesMajor))
+            }
+        }
 
         val loaded = loadRenderer(renderer, version)
         // FPE 支持可来自 SFPEW 兼容层，也可来自检测到的 FPE 模拟模组

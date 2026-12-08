@@ -219,9 +219,10 @@ android {
 
     signingConfigs {
         create("releaseBuild") {
-            storeFile = file("zalith_launcher.jks")
+            // Emerald: własny klucz wydań, trzymany poza repozytorium (EMERALD_KEYSTORE = ścieżka do .jks)
+            storeFile = file(System.getenv("EMERALD_KEYSTORE") ?: File(rootDir, "emerald-release.jks").path)
             storePassword = getKeyFromLocal("STORE_PASSWORD", ".store_password.txt")
-            keyAlias = "movtery_zalith"
+            keyAlias = System.getenv("EMERALD_KEY_ALIAS") ?: "emerald"
             keyPassword = getKeyFromLocal("KEY_PASSWORD", ".key_password.txt")
         }
         create("debugBuild") {
@@ -233,8 +234,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = zalithPackageName
-        applicationIdSuffix = ".v2"
+        applicationId = "pl.poterowski.emerald"
         minSdk = 26
         targetSdk = 34
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

@@ -445,6 +445,9 @@ fun MotionEvent.isJoystickMoving(): Boolean {
 }
 
 fun KeyEvent.isGamepadKeyEvent(): Boolean {
+    //Emerald: wiele klawiatur USB/2.4 GHz (klawisze multimedialne) zgłasza SOURCE_GAMEPAD jako całe urządzenie.
+    //Litera/cyfra/F-klawisz z klawiatury alfanumerycznej to zawsze klawiatura, nie pad.
+    if (!KeyEvent.isGamepadButton(keyCode) && device?.keyboardType == InputDevice.KEYBOARD_TYPE_ALPHABETIC) return false
     val isGamepad = isFromSource(InputDevice.SOURCE_GAMEPAD) ||
             (device != null && device.supportsSource(InputDevice.SOURCE_GAMEPAD))
 

@@ -38,6 +38,12 @@ object MiscSettings : SettingsRegistry() {
      */
     val finishedGame = intSetting("finishedGame", 0)
 
+    /** Emerald: wersja nałożonych domyślnych ustawień Emerald (migracja jednorazowa) */
+    val emeraldDefaultsVersion = intSetting("emeraldDefaultsVersion", 0)
+
+    /** Emerald: wersja wgranego układu sterowania Emerald */
+    val emeraldLayoutVersion = intSetting("emeraldLayoutVersion", 0)
+
     /**
      * 是否在打开启动器时，根据特定的运行游戏次数，显示赞助支持弹窗
      */

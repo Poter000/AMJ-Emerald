@@ -675,6 +675,27 @@ fun GameScreen(
                 )
             }
 
+            //Emerald: mysz + klawiatura przez OTG -> od razu chowamy przyciski dotykowe (tryb PC)
+            val physicalMouse by com.movtery.zalithlauncher.utils.device.PhysicalMouseChecker.connectedFlow.collectAsStateWithLifecycle()
+            val pcModeContext = androidx.compose.ui.platform.LocalContext.current
+            var pcModeAnnounced by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+            LaunchedEffect(physicalMouse) {
+                if (physicalMouse) {
+                    viewModel.switchControlLayer(HideLayerWhen.WhenMouse)
+                    if (!pcModeAnnounced) {
+                        pcModeAnnounced = true
+                        android.widget.Toast.makeText(
+                            pcModeContext,
+                            pcModeContext.getString(R.string.emerald_pc_mode_on),
+                            android.widget.Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                } else if (viewModel.controlLayerHideState == HideLayerWhen.WhenMouse) {
+                    viewModel.switchControlLayer(HideLayerWhen.None)
+                    pcModeAnnounced = false
+                }
+            }
+
             //控制布局层
             val controlsOpacity by GameUiSettings.controlsOpacity.flow.collectAsStateWithLifecycle()
             ControlBoxLayout(

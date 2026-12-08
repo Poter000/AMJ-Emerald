@@ -12,6 +12,7 @@ local.properties
 .oauth_client_id.txt
 .store_password.txt
 .key_password.txt
+emerald-release.jks
 .curseforge_api.txt
 LWJGL/build/
 LWJGL/*/build/

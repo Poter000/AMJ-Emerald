@@ -127,6 +127,15 @@
     <!-- Caption on the test build warning card explaining it cannot be dismissed -->
     <string name="launcher_version_debug_warning_cant_close">This warning cannot be dismissed</string>
     <!-- Option of the theme color setting in launcher settings -->
+    <string name="emerald_brand">Emerald</string>
+    <string name="emerald_tagline">powered by PoterCloud · nieoficjalna modyfikacja Zalith Launcher 2</string>
+    <string name="emerald_powered_by">Powered by PoterCloud</string>
+    <string name="emerald_powered_by_text">Emerald Launcher tworzy PoterCloud: poterowski.ovh</string>
+    <string name="emerald_unofficial_title">Nieoficjalna modyfikacja Zalith Launcher 2</string>
+    <string name="emerald_unofficial_text">Oparte na Zalith Launcher 2 (GPL-3.0) autorstwa MovTery i współtwórców. To nie jest oficjalna wersja Zalith Launcher.</string>
+    <string name="emerald_gles_unsupported">To urządzenie obsługuje tylko OpenGL ES %2$d. Minecraft %1$s wymaga OpenGL ES 3.0 lub nowszego, więc gra by się nie uruchomiła (czarny ekran). Jeśli telefon ma Vulkan, wybierz w ustawieniach wersji renderer Zink.</string>
+    <string name="emerald_pc_mode_on">Wykryto mysz i klawiaturę: tryb PC, przyciski dotykowe ukryte</string>
+    <string name="theme_color_emerald">Emerald (PoterCloud)</string>
     <string name="theme_color_dynamic">Dynamic (Android 12+)</string>
     <!-- Option of the theme color setting in launcher settings -->
     <string name="theme_color_embermire">Embermire</string>

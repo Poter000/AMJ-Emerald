@@ -154,7 +154,11 @@ class ModpackImportViewModel : ViewModel() {
         context: Context,
         uri: Uri,
         onStart: () -> Unit = {},
-        onStop: () -> Unit = {}
+        onStop: () -> Unit = {},
+        /** Emerald: stała nazwa wersji bez pytania użytkownika (domyślna paczka) */
+        autoVersionName: String? = null,
+        /** Emerald: wywoływane tylko po udanej instalacji */
+        onSuccess: (version: String) -> Unit = {}
     ) {
         if (importOperation != ModpackImportOperation.None) {
             //当前有别的导入任务，拒绝这次导入
@@ -165,7 +169,11 @@ class ModpackImportViewModel : ViewModel() {
             context = context,
             uri = uri,
             scope = viewModelScope,
-            waitForVersionName = ::waitForVersionName,
+            waitForVersionName = if (autoVersionName != null) {
+                { _ -> autoVersionName }
+            } else {
+                ::waitForVersionName
+            },
             waitForConfirmMobileData = ::waitForConfirmMobileData
         ).also {
             it.startImport(
@@ -173,6 +181,7 @@ class ModpackImportViewModel : ViewModel() {
                     importer = null
                     VersionsManager.refresh("[Modpack] ModpackImporter.onFinished", version)
                     importOperation = ModpackImportOperation.Finished
+                    onSuccess(version)
                     onStop()
                 },
                 onCancelled = {

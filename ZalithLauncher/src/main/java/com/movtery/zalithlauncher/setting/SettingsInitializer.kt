@@ -41,6 +41,8 @@ fun loadAllSettings(context: Context, reloadAll: Boolean = false) {
         return
     }
 
+    applyEmeraldDefaults(context)
+
     if (GameSettings.ramAllocation.getValue() == null) {
         val ram = findBestRAMAllocation(context)
         GameSettings.ramAllocation.save(ram)
@@ -70,8 +72,28 @@ fun findBestRAMAllocation(context: Context): Int {
         deviceRam < 1536 -> 448
         deviceRam < 2048 -> 656
         deviceRam < 3064 -> 936
-        deviceRam < 4096 -> 1144
-        deviceRam < 6144 -> 1536
-        else -> 2048 //Default RAM allocation for 64 bits
+        // Emerald: 1.21.11 + ~30 modów potrzebuje więcej sterty na lepszych telefonach
+        deviceRam < 4096 -> 1280
+        deviceRam < 6144 -> 1792
+        deviceRam < 8192 -> 2560
+        else -> 3072
     }
 }
+
+/**
+ * Emerald: jednorazowo nakłada domyślne ustawienia Emerald na instalacje,
+ * które zapisały wcześniej ustawienia upstreamu (np. sterowanie jak touchpad).
+ */
+private fun applyEmeraldDefaults(context: Context) {
+    if (MiscSettings.emeraldDefaultsVersion.getValue() >= EMERALD_DEFAULTS_VERSION) return
+    ControlSettings.mouseControlMode.save(com.movtery.zalithlauncher.setting.enums.MouseControlMode.CLICK)
+    ControlSettings.hideMouse.save(true)
+    RendererSettings.resolutionRatio.save(70)
+    if (GameSettings.jvmArgs.getValue().isBlank()) {
+        GameSettings.jvmArgs.save("-XX:+UseG1GC -XX:MaxGCPauseMillis=40 -XX:+ParallelRefProcEnabled -XX:+DisableExplicitGC")
+    }
+    GameSettings.ramAllocation.save(findBestRAMAllocation(context))
+    MiscSettings.emeraldDefaultsVersion.save(EMERALD_DEFAULTS_VERSION)
+}
+
+private const val EMERALD_DEFAULTS_VERSION = 1

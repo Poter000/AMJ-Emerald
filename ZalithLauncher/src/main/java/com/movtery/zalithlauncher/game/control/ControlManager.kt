@@ -29,6 +29,7 @@ import com.movtery.layer_controller.utils.saveToFile
 import com.movtery.zalithlauncher.context.copyAssetFile
 import com.movtery.zalithlauncher.path.PathManager
 import com.movtery.zalithlauncher.setting.ControlSettings
+import com.movtery.zalithlauncher.setting.MiscSettings
 import com.movtery.zalithlauncher.utils.file.readString
 import com.movtery.zalithlauncher.utils.logging.Logger
 import kotlinx.coroutines.CoroutineScope
@@ -83,6 +84,7 @@ object ControlManager {
             if (files.isEmpty()) {
                 unpackDefaultControl(context)
             }
+            installEmeraldLayout(context)
             refresh()
         }
     }
@@ -145,6 +147,24 @@ object ControlManager {
         }
 
         _selectedLayout.update { layout }
+    }
+
+    /**
+     * Emerald: jednorazowo wgrywa układ Emerald (pod telefon) i ustawia go jako wybrany,
+     * także na instalacjach, które mają już stary układ domyślny.
+     */
+    private suspend fun installEmeraldLayout(
+        context: Context
+    ) = withContext(Dispatchers.IO) {
+        if (MiscSettings.emeraldLayoutVersion.getValue() >= EMERALD_LAYOUT_VERSION) return@withContext
+        try {
+            val file = File(PathManager.DIR_CONTROL_LAYOUTS, "emerald.json")
+            context.copyAssetFile(fileName = "default_layout.json", output = file, overwrite = true)
+            ControlSettings.controlLayout.save(file.name)
+            MiscSettings.emeraldLayoutVersion.save(EMERALD_LAYOUT_VERSION)
+        } catch (e: Exception) {
+            Logger.warning(TAG, "Failed to install Emerald control layout", e)
+        }
     }
 
     /**
@@ -230,3 +250,6 @@ object ControlManager {
         }
     }
 }
+
+/** Emerald: podbić, gdy zmieni się assets/default_layout.json, żeby trafił do istniejących instalacji */
+private const val EMERALD_LAYOUT_VERSION = 1

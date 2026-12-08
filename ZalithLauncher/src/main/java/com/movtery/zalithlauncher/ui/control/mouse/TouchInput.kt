@@ -236,7 +236,8 @@ fun TouchpadLayout(
                                 event.changes
                                     .filter { it.changedToDown() }
                                     .forEach { change ->
-                                        if (change.type != PointerType.Touch) {
+                                        //Emerald: część ekranów (i zdarzenia z adb) zgłasza typ Unknown zamiast Touch
+                                        if (change.type != PointerType.Touch && change.type != PointerType.Unknown) {
                                             return@forEach
                                         }
 

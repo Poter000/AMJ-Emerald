@@ -97,7 +97,10 @@ fun Context.copyLocalFile(
 ) {
     val flags = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
     try {
-        contentResolver.takePersistableUriPermission(uri, flags)
+        // Emerald: plik z własnego cache (file://) nie ma uprawnień do utrwalenia
+        if (uri.scheme == android.content.ContentResolver.SCHEME_CONTENT) {
+            contentResolver.takePersistableUriPermission(uri, flags)
+        }
     } catch (e: SecurityException) {
         Logger.warning(TAG, "Failed to take persistable permission for URI: $uri", e)
     }

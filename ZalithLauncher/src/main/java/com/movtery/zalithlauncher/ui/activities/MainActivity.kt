@@ -228,6 +228,11 @@ class MainActivity : BaseAppCompatActivity() {
         //初始化通知管理（创建渠道）
         NotificationManager.initManager(this)
 
+        //Emerald: przy pierwszym uruchomieniu instaluje domyślną paczkę (1.21.11 + Fabric + mody)
+        if (!isImporting && !com.movtery.zalithlauncher.emerald.EmeraldDefaultPack.isInstalled(this)) {
+            installEmeraldDefaultPack()
+        }
+
         //检查更新
         if (!isImporting && launcherUpgradeViewModel.operation == LauncherUpgradeOperation.None) {
             lifecycleScope.launch {
@@ -235,12 +240,7 @@ class MainActivity : BaseAppCompatActivity() {
             }
         }
 
-        //拉取当月赞助者数据
-        lifecycleScope.launch {
-            sponsorsViewModel.loadOnStart(
-                showLastMonth = GuideProgress.isPlayed(GuideKeys.Main) && !isImporting
-            )
-        }
+        //Emerald: bez okna sponsorów Zalith Launcher przy starcie
 
         //错误信息展示
         lifecycleScope.launch {
@@ -418,7 +418,7 @@ class MainActivity : BaseAppCompatActivity() {
                 }
 
                 //显示赞助支持的小弹窗
-                if (!isImporting && finishedGame.state >= 100 && showSponsorship.state) {
+                if (false && !isImporting && finishedGame.state >= 100 && showSponsorship.state) {
                     SimpleAlertDialog(
                         title = stringResource(R.string.about_sponsor),
                         text = stringResource(R.string.game_saponsorship_finished_game, finishedGame.state),
@@ -755,6 +755,28 @@ class MainActivity : BaseAppCompatActivity() {
 
         intent.removeExtra(EXTRA_IMPORT_TYPE)
         return importing
+    }
+
+    private fun installEmeraldDefaultPack() {
+        lifecycleScope.launch {
+            val uri = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                com.movtery.zalithlauncher.emerald.EmeraldDefaultPack.prepare(this@MainActivity)
+            }
+            modpackImportViewModel.import(
+                context = this@MainActivity,
+                uri = uri,
+                autoVersionName = com.movtery.zalithlauncher.emerald.EmeraldDefaultPack.VERSION_NAME,
+                onSuccess = {
+                    com.movtery.zalithlauncher.emerald.EmeraldDefaultPack.markInstalled(this@MainActivity)
+                },
+                onStart = {
+                    lifecycleScope.launch { keepScreen(true) }
+                },
+                onStop = {
+                    lifecycleScope.launch { keepScreen(false) }
+                }
+            )
+        }
     }
 
     /**

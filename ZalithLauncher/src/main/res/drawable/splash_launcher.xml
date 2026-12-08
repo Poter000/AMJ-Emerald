@@ -1,26 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  ~ Zalith Launcher 2
-  ~ Copyright (C) 2025-2026 MovTery <movtery228@qq.com> and contributors
-  ~
-  ~ This program is free software: you can redistribute it and/or modify
-  ~ it under the terms of the GNU General Public License as published by
-  ~ the Free Software Foundation, either version 3 of the License, or
-  ~ (at your option) any later version.
-  ~
-  ~ This program is distributed in the hope that it will be useful,
-  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
-  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
-  ~ See the GNU General Public License for more details.
-  ~
-  ~ You should have received a copy of the GNU General Public License
-  ~ along with this program.  If not, see <https://www.gnu.org/licenses/gpl-3.0.txt>.
-  -->
-
-<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item
-        android:drawable="@drawable/ic_launcher_foreground"
-        android:width="220dp"
-        android:height="220dp"
-        android:gravity="center"/>
-</layer-list>
+<!-- Emerald Launcher: szmaragd w szlifie emerald cut (PoterCloud) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- korona: górna ściana -->
+    <path android:fillColor="#6EE7B7" android:pathData="M42,26 L66,26 L64,38 L44,38 Z"/>
+    <!-- prawa ściana -->
+    <path android:fillColor="#059669" android:pathData="M74,34 L74,74 L64,70 L64,38 Z"/>
+    <!-- dolna ściana -->
+    <path android:fillColor="#065F46" android:pathData="M66,82 L42,82 L44,70 L64,70 Z"/>
+    <!-- lewa ściana -->
+    <path android:fillColor="#10B981" android:pathData="M34,74 L34,34 L44,38 L44,70 Z"/>
+    <!-- narożniki -->
+    <path android:fillColor="#A7F3D0" android:pathData="M42,26 L34,34 L44,38 Z"/>
+    <path android:fillColor="#34D399" android:pathData="M66,26 L74,34 L64,38 Z"/>
+    <path android:fillColor="#047857" android:pathData="M74,74 L66,82 L64,70 Z"/>
+    <path android:fillColor="#0E9F6E" android:pathData="M34,74 L42,82 L44,70 Z"/>
+    <!-- tafla -->
+    <path android:fillColor="#34D399" android:pathData="M44,38 L64,38 L64,70 L44,70 Z"/>
+    <!-- refleks tafli -->
+    <path android:fillColor="#6EE7B7" android:pathData="M44,38 L64,38 L44,58 Z"/>
+    <!-- akcent PoterCloud: mały kwadrat w kolorze acid -->
+    <path android:fillColor="#C5E85C" android:pathData="M48,42 L53,42 L53,47 L48,47 Z"/>
+</vector>

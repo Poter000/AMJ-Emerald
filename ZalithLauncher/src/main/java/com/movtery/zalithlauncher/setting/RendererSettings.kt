@@ -50,7 +50,8 @@ object RendererSettings : SettingsRegistry() {
     /**
      * 分辨率
      */
-    val resolutionRatio = intSetting("resolutionRatio", 100, 25..300)
+    // Emerald: 70% natywnej rozdzielczości: duży zysk FPS na ekranach 1080p+ przy małej utracie ostrości
+    val resolutionRatio = intSetting("resolutionRatio", 70, 25..300)
 
     /**
      * 分辨率规则
