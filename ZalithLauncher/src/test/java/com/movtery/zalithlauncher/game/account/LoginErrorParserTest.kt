@@ -24,6 +24,24 @@ import org.junit.Test
 
 class LoginErrorParserTest {
     @Test
+    fun `body consumed by Ktor is recovered from the exception message`() {
+        val message = "Client request(POST https://xsts.auth.xboxlive.com/xsts/authorize) invalid: 401 Unauthorized. " +
+            "Text: \"{\"Identity\":\"0\",\"XErr\":2148916233,\"Message\":\"\",\"Redirect\":\"https://start.ui.xboxlive.com/CreateAccount\"}\""
+        val response = parseLoginApiError(extractBodyFromResponseExceptionMessage(message))
+        val error = LoginError.Api(LoginStage.XBOX_SECURITY_TOKEN, 401, response)
+
+        assertEquals("2148916233", response.code)
+        assertEquals("https://start.ui.xboxlive.com/CreateAccount", response.redirect)
+        assertEquals(LoginFailureReason.XBOX_PROFILE_MISSING, error.reason)
+    }
+
+    @Test
+    fun `exception message without a body yields nothing`() {
+        assertEquals("", extractBodyFromResponseExceptionMessage(null))
+        assertEquals("", extractBodyFromResponseExceptionMessage("Connection reset"))
+    }
+
+    @Test
     fun `XSTS response keeps its service message and diagnostic fields`() {
         val response = parseLoginApiError(
             """{"Identity":"0","XErr":2148916238,"Message":"Family settings required","Redirect":"https://start.ui.xboxlive.com/AddChildToFamily"}"""

@@ -61,7 +61,11 @@ suspend fun ResponseException.toAccountLoginException(stage: LoginStage): Accoun
         response.safeBodyAsText()
     }.onFailure {
         if (it is CancellationException) throw it
-    }.getOrDefault("")
+    }.getOrDefault("").ifBlank {
+        // Ktor's response validator has usually consumed the body already while building
+        // this exception's message, so a second read returns nothing. Recover it from there.
+        extractBodyFromResponseExceptionMessage(message)
+    }
 
     return AccountLoginException(
         error = LoginError.Api(
@@ -71,6 +75,19 @@ suspend fun ResponseException.toAccountLoginException(stage: LoginStage): Accoun
         ),
         cause = this
     )
+}
+
+/**
+ * Ktor builds ResponseException messages as `... invalid: 401 Unauthorized. Text: "<body>"`.
+ */
+internal fun extractBodyFromResponseExceptionMessage(message: String?): String {
+    if (message == null) return ""
+    val marker = "Text: \""
+    val start = message.indexOf(marker)
+    if (start < 0) return ""
+    val end = message.lastIndexOf('"')
+    val bodyStart = start + marker.length
+    return if (end >= bodyStart) message.substring(bodyStart, end) else ""
 }
 
 private fun JsonObject.text(key: String): String? = (this[key] as? JsonPrimitive)?.contentOrNull()
