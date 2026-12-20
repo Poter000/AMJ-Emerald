@@ -1,6 +1,6 @@
 # Emerald Launcher
 
-Launcher Minecraft: Java Edition na Androida. Przy pierwszym uruchomieniu sam instaluje Minecrafta 1.21.11 z Fabric i zestawem modów ustawionych pod telefon. Gra działa na koncie offline, bez konta Microsoft.
+Launcher Minecraft: Java Edition na Androida. Przy pierwszym uruchomieniu sam instaluje Minecrafta 1.21.11 z Fabric i zestawem modów ustawionych pod telefon. Można grać na koncie Microsoft z kupionym Minecraftem albo na koncie offline (sam nick).
 
 ## Pobieranie
 
@@ -12,7 +12,7 @@ Instalacja:
 
 1. Pobierz APK na telefonie.
 2. Otwórz go. Android zapyta o zgodę na instalowanie aplikacji z tego źródła (przeglądarki albo menedżera plików). Zezwól.
-3. Uruchom Emerald, dodaj konto offline (sam nick) i naciśnij przycisk gry.
+3. Uruchom Emerald, dodaj konto i naciśnij przycisk gry. Konto Microsoft: Dodaj konto → Microsoft, potem wpisz pokazany kod na microsoft.com/link. Konto offline: wystarczy nick.
 
 Pierwsze uruchomienie pobiera grę i mody, około 520 MB, więc lepiej zrobić to na Wi-Fi. Później gra startuje bez pobierania.
 
@@ -77,6 +77,8 @@ Wersja testowa na telefon:
 ```
 
 `-Darch` przyjmuje `arm64`, `arm`, `x86_64`, `x86` albo `all`. APK trafia do `ZalithLauncher/build/outputs/apk/`.
+
+Logowanie kontem Microsoft wymaga Client ID aplikacji Azure: wpisz je do pliku `.oauth_client_id.txt` w katalogu głównym repozytorium albo ustaw zmienną `OAUTH_CLIENT_ID`. Bez niego działa tylko konto offline.
 
 Wersja wydaniowa wymaga własnego klucza podpisu, który nie jest w repozytorium:
 
