@@ -27,7 +27,9 @@ private val REMOVED_MOD_PREFIXES = listOf(
     // grupuje rysowanie HUD; na części mobilnych sterowników znikał pasek, ręka i ekwipunek
     "immediatelyfast",
     // obrys zaklętych przedmiotów; usunięty z paczki w 0.4.1
-    "custom-glow-enchantment-outline"
+    "custom-glow-enchantment-outline",
+    // animacje uderzenia; usunięty z paczki w 0.4.2
+    "punchy"
 )
 
 /**

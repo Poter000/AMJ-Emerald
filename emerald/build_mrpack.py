@@ -21,14 +21,14 @@ import zipfile
 MC = "1.21.11"
 FABRIC_LOADER = "0.20.1"
 PACK_NAME = "Emerald 1.21.11"
-PACK_VERSION = "0.4.1"
+PACK_VERSION = "0.4.2"
 UA = "emerald-launcher-pack-builder"
 
 # mody z profilu, których nie bierzemy na telefon
 # voicechat: natywne kodeki (Opus/RNNoise) są budowane pod glibc i nie ładują się na Androidzie
-# custom-glow-enchantment-outline: usunięty w 0.4.1
+# custom-glow-enchantment-outline: usunięty w 0.4.1, punchy: w 0.4.2
 EXCLUDE_PREFIXES = ("iris-", "replaymod-", "voicechat-", "ImmediatelyFast-",
-                    "custom-glow-enchantment-outline")
+                    "custom-glow-enchantment-outline", "punchy-")
 # dodatkowe mody wydajnościowe (slug Modrinth)
 # bez immediatelyfast: grupuje rysowanie HUD i na części mobilnych sterowników HUD/ekwipunek znikał
 EXTRA_MODS = ["lithium", "ferrite-core", "entityculling", "moreculling", "cloth-config",
@@ -36,7 +36,7 @@ EXTRA_MODS = ["lithium", "ferrite-core", "entityculling", "moreculling", "cloth-
               "ukus-armor-hud", "ukulib", "cpvp", "shield-statuses", "crosshair-addons-public", "walksylib"]
 # configi niepotrzebne lub szkodliwe na telefonie
 EXCLUDE_CONFIG = {"iris.properties", "iris-excluded.json", "replaymod.json",
-                  "replaymod-rendersettings.json", "Veinminer", "sodium-fingerprint.json", "voicechat"}
+                  "replaymod-rendersettings.json", "Veinminer", "sodium-fingerprint.json", "voicechat", "punchy"}
 # ciężkie mody kosmetyczne: w paczce jako wyłączone (.jar.disabled), do włączenia w menedżerze modów
 DISABLED_PREFIXES = ("entity_model_features", "entity_texture_features", "skinlayers3d")
 RESOURCEPACKS = ["Fancy Crops v1.3.zip", "Low Fire.zip"]

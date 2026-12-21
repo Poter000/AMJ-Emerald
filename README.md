@@ -31,7 +31,7 @@ Minecraft 1.21.11, Fabric Loader 0.20.1 i mody:
 - wydajność: Sodium, Lithium, FerriteCore, EntityCulling, MoreCulling, Dynamic FPS
 - mapa: Xaero's Minimap, Xaero's World Map
 - wygoda: JEI, Zoomify, Mouse Tweaks, Shulker Box Tooltip, Mod Menu
-- wygląd: Capes, WaveyCapes, Punchy, Song Island
+- wygląd: Capes, WaveyCapes, Song Island
 - PvP i HUD: uku's Armor HUD, Totem Tweaks, Shield Statuses, Crosshair Addons
 
 Shield Statuses i Crosshair Addons wymagają WalksyLib, która na rendererach Krypton Wrapper i GL4ES wywraca grę. Na tych rendererach launcher sam wyłącza te trzy mody, a po zmianie renderera włącza je z powrotem.
