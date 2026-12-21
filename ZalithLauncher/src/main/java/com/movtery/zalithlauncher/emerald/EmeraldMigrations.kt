@@ -25,7 +25,9 @@ private const val PREFS = "emerald"
 /** Mody usunięte z paczki, które trzeba też usunąć z już zainstalowanej gry. */
 private val REMOVED_MOD_PREFIXES = listOf(
     // grupuje rysowanie HUD; na części mobilnych sterowników znikał pasek, ręka i ekwipunek
-    "immediatelyfast"
+    "immediatelyfast",
+    // obrys zaklętych przedmiotów; usunięty z paczki w 0.4.1
+    "custom-glow-enchantment-outline"
 )
 
 /**

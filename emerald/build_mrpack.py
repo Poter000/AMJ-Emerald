@@ -21,12 +21,14 @@ import zipfile
 MC = "1.21.11"
 FABRIC_LOADER = "0.20.1"
 PACK_NAME = "Emerald 1.21.11"
-PACK_VERSION = "0.3.0"
+PACK_VERSION = "0.4.1"
 UA = "emerald-launcher-pack-builder"
 
 # mody z profilu, których nie bierzemy na telefon
 # voicechat: natywne kodeki (Opus/RNNoise) są budowane pod glibc i nie ładują się na Androidzie
-EXCLUDE_PREFIXES = ("iris-", "replaymod-", "voicechat-", "ImmediatelyFast-")
+# custom-glow-enchantment-outline: usunięty w 0.4.1
+EXCLUDE_PREFIXES = ("iris-", "replaymod-", "voicechat-", "ImmediatelyFast-",
+                    "custom-glow-enchantment-outline")
 # dodatkowe mody wydajnościowe (slug Modrinth)
 # bez immediatelyfast: grupuje rysowanie HUD i na części mobilnych sterowników HUD/ekwipunek znikał
 EXTRA_MODS = ["lithium", "ferrite-core", "entityculling", "moreculling", "cloth-config",
