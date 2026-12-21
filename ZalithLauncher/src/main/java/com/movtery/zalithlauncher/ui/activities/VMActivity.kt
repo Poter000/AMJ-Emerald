@@ -980,6 +980,13 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
             if (source and InputDevice.SOURCE_MOUSE_RELATIVE == InputDevice.SOURCE_MOUSE_RELATIVE ||
                 source and InputDevice.SOURCE_MOUSE == InputDevice.SOURCE_MOUSE) {
 
+                //Emerald: boczne przyciski myszy (wstecz/dalej) idą do gry jako przycisk myszy 4/5
+                if (layout.session.handler is GameHandler &&
+                    (event.keyCode == KeyEvent.KEYCODE_FORWARD ||
+                        com.movtery.zalithlauncher.emerald.EmeraldMouseButtons.isSideBack(event))) {
+                    com.movtery.zalithlauncher.emerald.EmeraldMouseButtons.handleSideKey(event)
+                    return true
+                }
                 if (event.keyCode == KeyEvent.KEYCODE_BACK) {
                     //一些系统会将鼠标右键当成KEYCODE_BACK来处理，需要在这里进行拦截
                     //然后发送真实的鼠标右键

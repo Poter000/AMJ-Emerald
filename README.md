@@ -58,7 +58,7 @@ Ustawienia gry są przestawione pod telefon: zasięg renderowania 6 chunków, be
 
 W menu gry stuknięcie klika dokładnie w miejscu palca. Przesuwanie palcem po pustej części ekranu obraca kamerę.
 
-Mysz i klawiaturę można podłączyć przez przejściówkę OTG. Launcher je wykryje, schowa przyciski dotykowe i wtedy gra się jak na komputerze.
+Mysz i klawiaturę można podłączyć przez przejściówkę OTG. Launcher je wykryje, schowa przyciski dotykowe i wtedy gra się jak na komputerze. Boczne przyciski myszy gra widzi jako Przycisk myszy 4 i 5, więc można je przypisać w Opcjach → Sterowanie.
 
 Układ przycisków można zmienić w ustawieniach launchera (edytor układów).
 

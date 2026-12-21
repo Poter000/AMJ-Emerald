@@ -101,6 +101,9 @@ object LWJGLCharSender : CharacterSenderStrategy {
             MotionEvent.BUTTON_PRIMARY -> LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_LEFT
             MotionEvent.BUTTON_SECONDARY, MotionEvent.BUTTON_STYLUS_SECONDARY -> LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_RIGHT
             MotionEvent.BUTTON_TERTIARY -> LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_MIDDLE
+            //Emerald: boczne przyciski myszy jako przycisk 4 (wstecz) i 5 (dalej), da się je przypisać w grze
+            MotionEvent.BUTTON_BACK -> LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_4
+            MotionEvent.BUTTON_FORWARD -> LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_5
             else -> null
         }
     }

@@ -1116,6 +1116,7 @@ private fun MouseControlLayout(
                 CallbackBridge.sendScroll(scroll.x.toDouble(), scroll.y.toDouble())
             },
             onMouseButton = { button, pressed ->
+                com.movtery.zalithlauncher.emerald.EmeraldMouseButtons.noteMotionButton(button)
                 val code = LWJGLCharSender.getMouseButton(button) ?: return@SwitchableMouseLayout
                 CallbackBridge.sendMouseButton(code.toInt(), pressed)
             },
